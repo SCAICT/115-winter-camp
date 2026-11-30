@@ -21,7 +21,7 @@ npm run dev
 
 ## 更新活動與售票資訊
 
-在 `src/data/winterCamp.js` 編輯活動日期、地點與票券資料。6 種票價已列於 `ticket.plans`，所有票種皆含住宿，`price` 金額以新臺幣每位學員計；盲鳥主卡會讀取其中的盲鳥票價。三階段報名日期集中在 `ticket.registrationPeriods`，`startsOn` 與 `endsOn` 使用 `YYYY-MM-DD` 格式；盲鳥主卡的報名期間也會讀取這裡的日期。尚未確定的欄位保持 `null`，網站會顯示「待公布」；售票網址 `ticket.url` 設定後，盲鳥票區塊才會顯示購票入口，名額可填入要直接顯示的文字。
+在 `src/data/winterCamp.js` 編輯活動日期、地點與票券資料。6 種票價已列於 `ticket.plans`，所有票種皆含住宿，`price` 金額以新臺幣每位學員計；`ticket.featuredPlan` 指定首頁票價主卡要主打的票種。三階段報名日期集中在 `ticket.registrationPeriods`，`startsOn` 與 `endsOn` 使用 `YYYY-MM-DD` 格式，網站依台灣時間顯示目前的報名階段。尚未確定的欄位保持 `null`，網站會顯示「待公布」；售票網址 `ticket.url` 設定後，票價區塊才會顯示報名入口，名額可填入要直接顯示的文字。
 
 活動資訊確認後，也要檢查 `src/data/siteSeo.js` 的搜尋摘要與社群分享文案；標題、摘要、Open Graph、Twitter Card 與 JSON-LD 由 `vite.config.js` 注入首頁。日期、場地、報名階段與票價會讀取活動及課表資料，報名階段的 `plan` 對應 `ticket.plans[].name`。若正式網址變更，需同步更新 `public/CNAME`、`CNAME`、`public/sitemap.xml`、`public/robots.txt` 與 `src/data/siteSeo.js`。
 
@@ -39,7 +39,7 @@ npm run dev
 
 課表活動可點擊開啟詳情視窗。共用活動說明放在 `eventDetails`；個別時段可在 `dayPlans[].events[]` 補上 `description`、`location`、`speaker`、`speakerBio` 或 `link`，會覆蓋共用說明並顯示於視窗。桌機與手機使用同一份資料。
 
-住宿生活整合在「活動資訊」內，報名流程整合在「盲鳥票」內；仍可使用 `#stay` 與 `#registration` 直接跳到對應內容。
+住宿生活整合在「活動資訊」內，報名流程整合在票價區塊內；仍可使用 `#stay` 與 `#registration` 直接跳到對應內容。
 
 住宿地點、房型與計程車接送資訊集中在 `winterCamp.accommodation`，票價包含項目放在 `ticket.includes`；未確認的房型維持 `null`。報名資格、設備需求、退票與轉讓辦法確認後，請同步更新 FAQ；售票入口由 `ticket.url` 控制。
 

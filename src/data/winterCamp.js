@@ -37,6 +37,7 @@ export const winterCamp = {
     url: 'https://docs.google.com/forms/d/e/1FAIpQLSe2_E_uJ3fPDUHF4w5PBSqRDzpPn6iYbFqGg5Sb2kC7JKvn6Q/viewform?usp=dialog',
     includes: ['住宿', '餐食', '場地', '保險'],
     quantity: '不限',
+    featuredPlan: '早鳥',
     registrationPeriods: [
       { name: '盲鳥', plan: '盲鳥', startsOn: '2026-11-15', endsOn: '2026-11-30' },
       { name: '早鳥', plan: '早鳥', startsOn: '2026-12-01', endsOn: '2026-12-20' },

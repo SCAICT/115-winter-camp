@@ -68,9 +68,10 @@ function Hero() {
 
 function Ticket() {
   const { ticket, instagram } = winterCamp;
-  const blindBird = ticket.plans.find((plan) => plan.name === '盲鳥');
+  const featuredPlan = ticket.plans.find((plan) => plan.name === ticket.featuredPlan);
+  const priceLabel = `${featuredPlan.name}價`;
   const regularPrice = ticket.plans.find((plan) => plan.name === '單人').price;
-  const savings = regularPrice - blindBird.price;
+  const savings = regularPrice - featuredPlan.price;
   const { today, currentPeriod, nextPeriod, daysText } = useRegistrationStatus();
   const registrationSummary = currentPeriod
     ? `${currentPeriod.name}報名開放中，至 ${formatDate(currentPeriod.endsOn)} 截止（${daysText}）。`
@@ -81,20 +82,20 @@ function Ticket() {
   return (
     <section id="ticket" className="section ticket-section" aria-labelledby="ticket-title">
       <div className="wrap">
-        <h2 id="ticket-title" data-reveal>盲鳥票</h2>
-        <p className="ticket-tagline" data-reveal>早起的鳥兒有蟲吃，更早的鳥兒...</p>
+        <h2 id="ticket-title" data-reveal>{featuredPlan.name}票</h2>
+        <p className="ticket-tagline" data-reveal>早起的鳥兒有蟲吃</p>
         <div className="ticket-prices" data-reveal="scale">
           <div>
             <div className="ticket-price-main">
               <p className="ticket-price-meta">含{ticket.includes.join('、')} · 每位學員</p>
               <p className="ticket-original-price">原價 <del>{formatPrice(regularPrice)}</del></p>
               <div className="ticket-price-row">
-                <span className="ticket-price-label">盲鳥價</span>
-                <strong className="ticket-current-price" aria-label={`盲鳥價 ${blindBird.price} 元`}>{formatPrice(blindBird.price)}</strong>
+                <span className="ticket-price-label">{priceLabel}</span>
+                <strong className="ticket-current-price" aria-label={`${priceLabel} ${featuredPlan.price} 元`}>{formatPrice(featuredPlan.price)}</strong>
               </div>
             </div>
             <div className="ticket-discount" aria-label={`現省 ${savings} 元`}>
-              <span className="ticket-discount__label">盲鳥直接折</span>
+              <span className="ticket-discount__label">{featuredPlan.name}直接折</span>
               <p className="ticket-discount__amount"><span aria-hidden="true"></span><strong>{savings.toLocaleString('zh-TW')}</strong><span>元</span></p>
             </div>
           </div>
@@ -289,7 +290,7 @@ export default function WinterLanding() {
 
   return (
     <div id="top" ref={pageRef}>
-      <a className="skip-link" href="#ticket">跳到盲鳥票資訊</a>
+      <a className="skip-link" href="#ticket">跳到票價資訊</a>
       <SiteNavbar progressRef={progressRef} />
       <StickyRegisterBar />
       <main><Hero /><PhotoWall /><About /><CampTopics /><Details /><Ticket /><CampMemories /><CampFaq /><Organizers /></main>
