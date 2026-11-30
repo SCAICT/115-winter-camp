@@ -280,13 +280,18 @@ test('the calendar file lists the camp and every registration deadline in valid 
   }
 });
 
-test('the team page lists every member under their groups, with optimized avatars', async () => {
+test('the team page lists every member under their groups and renders their avatars', async () => {
   const page = await readFile(new URL('./team/index.html', dist), 'utf8');
   for (const { name, groups, avatar, website } of teamMembers) {
     assert.ok(groups.every((group) => teamGroupOrder.includes(group)), `${name}: unknown group`);
     assert.ok(page.includes(`>${name}`), `Missing member: ${name}`);
-    const { size } = await stat(new URL(`.${avatar}`, dist));
-    assert.ok(size < 30 * 1024, `${avatar} is ${Math.round(size / 1024)}KB; resize avatars instead of shipping originals`);
+    assert.ok(page.includes(`src="${avatar.replaceAll('&', '&amp;')}"`), `${name}: missing avatar image`);
+    if (avatar.startsWith('/') && !avatar.startsWith('//')) {
+      const { size } = await stat(new URL(`.${avatar}`, dist));
+      assert.ok(size < 30 * 1024, `${avatar} is ${Math.round(size / 1024)}KB; resize avatars instead of shipping originals`);
+    } else {
+      assert.equal(new URL(avatar).protocol, 'https:', `${name}: external avatar must use HTTPS`);
+    }
     if (website) assert.ok(page.includes(`href="${website}"`), `${name}: website link`);
     assert.ok(!website || /^https?:\/\//.test(website), `${name}: website needs a protocol`);
   }
